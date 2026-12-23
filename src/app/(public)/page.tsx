@@ -17,10 +17,6 @@ export default async function HomePage() {
       <section className="bg-creme">
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:py-24">
           <div className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
-            <p className="flex items-center gap-2 font-display text-sm italic text-terracota sm:text-base">
-              <WheatIcon className="h-5 w-5 shrink-0 text-dourado" />
-              Especialistas em folhados, feitos artesanalmente todas as semanas, sempre fresquinhos.
-            </p>
             <h1
               className={`${anton.className} text-6xl uppercase leading-[0.9] tracking-tight text-texto sm:text-7xl lg:text-8xl`}
             >
@@ -29,7 +25,7 @@ export default async function HomePage() {
               <span className="text-terracota-escuro">Bakery</span>
             </h1>
             <p className="max-w-md text-texto/70">
-              Pães e doces artesanais estilo viennoiserie, feitos toda semana com carinho.
+              Especialistas em folhados, feitos artesanalmente todas as semanas, sempre fresquinhos.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2 lg:justify-start">
               <Link
