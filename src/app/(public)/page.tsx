@@ -22,10 +22,10 @@ export default async function HomePage() {
             alt="Seleção de folhados artesanais da Roots Bakery"
             className="h-full w-full object-cover object-[75%_50%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-creme via-creme/90 to-transparent sm:via-creme/80 lg:via-creme/60" />
+          <div className="absolute inset-0 bg-gradient-to-r from-creme via-creme/60 to-transparent sm:via-creme/65 lg:via-creme/60" />
         </div>
 
-        <div className="relative mx-auto flex min-h-[480px] max-w-5xl flex-col items-center justify-center gap-5 px-4 py-20 text-center sm:min-h-[560px] sm:px-6 lg:min-h-[640px] lg:items-start lg:text-left">
+        <div className="relative mx-auto flex min-h-[480px] max-w-5xl flex-col items-start justify-center gap-5 px-4 py-20 text-left sm:min-h-[560px] sm:px-6 lg:min-h-[640px]">
           <h1
             className={`${anton.className} text-6xl uppercase leading-[0.9] tracking-tight text-texto sm:text-7xl lg:text-8xl`}
           >
@@ -36,7 +36,7 @@ export default async function HomePage() {
           <p className="max-w-md text-texto/70">
             Especialistas em folhados, feitos artesanalmente todas as semanas, sempre fresquinhos.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2 lg:justify-start">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href="/pedido"
               className="rounded-full bg-terracota-escuro px-6 py-3 font-medium text-creme shadow transition hover:bg-terracota"
