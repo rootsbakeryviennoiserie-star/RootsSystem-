@@ -14,46 +14,45 @@ export default async function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-creme">
-        <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:py-24">
-          <div className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
-            <h1
-              className={`${anton.className} text-6xl uppercase leading-[0.9] tracking-tight text-texto sm:text-7xl lg:text-8xl`}
-            >
-              Roots
-              <br />
-              <span className="text-terracota-escuro">Bakery</span>
-            </h1>
-            <p className="max-w-md text-texto/70">
-              Especialistas em folhados, feitos artesanalmente todas as semanas, sempre fresquinhos.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2 lg:justify-start">
-              <Link
-                href="/pedido"
-                className="rounded-full bg-terracota-escuro px-6 py-3 font-medium text-creme shadow transition hover:bg-terracota"
-              >
-                Fazer pedido
-              </Link>
-              {wa && (
-                <a
-                  href={wa}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-terracota-escuro/40 px-6 py-3 font-medium text-terracota-escuro transition hover:bg-terracota-escuro/10"
-                >
-                  Chamar no WhatsApp
-                </a>
-              )}
-            </div>
-          </div>
+      <section className="relative overflow-hidden bg-creme">
+        <div className="pointer-events-none absolute inset-0">
+          {/* eslint-disable-next-line @next/next/no-img-element -- imagem estática em public/ */}
+          <img
+            src="/hero-folhados.jpg"
+            alt="Seleção de folhados artesanais da Roots Bakery"
+            className="h-full w-full object-cover object-[75%_50%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-creme via-creme/90 to-transparent sm:via-creme/80 lg:via-creme/60" />
+        </div>
 
-          <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-creme-escuro shadow-sm ring-1 ring-dourado/15">
-            {/* eslint-disable-next-line @next/next/no-img-element -- imagem estática em public/ */}
-            <img
-              src="/hero-folhados.jpg"
-              alt="Seleção de folhados artesanais da Roots Bakery"
-              className="h-full w-full object-cover"
-            />
+        <div className="relative mx-auto flex min-h-[480px] max-w-5xl flex-col items-center justify-center gap-5 px-4 py-20 text-center sm:min-h-[560px] sm:px-6 lg:min-h-[640px] lg:items-start lg:text-left">
+          <h1
+            className={`${anton.className} text-6xl uppercase leading-[0.9] tracking-tight text-texto sm:text-7xl lg:text-8xl`}
+          >
+            Roots
+            <br />
+            <span className="text-terracota-escuro">Bakery</span>
+          </h1>
+          <p className="max-w-md text-texto/70">
+            Especialistas em folhados, feitos artesanalmente todas as semanas, sempre fresquinhos.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2 lg:justify-start">
+            <Link
+              href="/pedido"
+              className="rounded-full bg-terracota-escuro px-6 py-3 font-medium text-creme shadow transition hover:bg-terracota"
+            >
+              Fazer pedido
+            </Link>
+            {wa && (
+              <a
+                href={wa}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-terracota-escuro/40 px-6 py-3 font-medium text-terracota-escuro transition hover:bg-terracota-escuro/10"
+              >
+                Chamar no WhatsApp
+              </a>
+            )}
           </div>
         </div>
       </section>

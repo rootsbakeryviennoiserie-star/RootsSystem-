@@ -9,8 +9,8 @@ export function SiteHeader({ settings }: { settings: Settings }) {
   );
 
   return (
-    <header className="sticky top-0 z-20 border-b border-dourado/20 bg-creme/95 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
+    <header className="sticky top-3 z-20 mx-3 mt-3 rounded-2xl border border-dourado/20 bg-creme/95 shadow-sm backdrop-blur sm:top-4 sm:mx-6 sm:mt-4">
+      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element -- logo estatica do repo */}
           <img
