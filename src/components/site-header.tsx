@@ -21,7 +21,7 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/pedido"
-            className="rounded-full bg-terracota-escuro px-4 py-2 font-medium text-creme transition hover:bg-terracota"
+            className="rounded-full bg-terracota-escuro px-3 py-1.5 text-xs font-medium text-creme transition hover:bg-terracota sm:text-sm"
           >
             Fazer pedido
           </Link>
