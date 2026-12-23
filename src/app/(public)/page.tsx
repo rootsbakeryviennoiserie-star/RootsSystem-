@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Anton } from "next/font/google";
 import { getProdutosDisponiveis, getSettings } from "@/lib/data";
 import { ProductCard } from "@/components/product-card";
+import { WheatIcon } from "@/components/wheat-icon";
 import { whatsappLink } from "@/lib/format";
 
 const anton = Anton({ subsets: ["latin"], weight: "400" });
@@ -13,26 +14,27 @@ export default async function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-terracota-escuro text-creme">
-        <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:py-28">
+      <section className="bg-creme">
+        <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:py-24">
           <div className="flex flex-col items-center gap-5 text-center lg:items-start lg:text-left">
-            <p className="font-display text-sm italic text-dourado sm:text-base">
+            <p className="flex items-center gap-2 font-display text-sm italic text-terracota sm:text-base">
+              <WheatIcon className="h-5 w-5 text-dourado" />
               Viennoiserie artesanal, toda semana
             </p>
             <h1
-              className={`${anton.className} text-6xl uppercase leading-[0.9] tracking-tight sm:text-7xl lg:text-8xl`}
+              className={`${anton.className} text-6xl uppercase leading-[0.9] tracking-tight text-texto sm:text-7xl lg:text-8xl`}
             >
               Roots
               <br />
-              Bakery
+              <span className="text-terracota-escuro">Bakery</span>
             </h1>
-            <p className="max-w-md text-creme/80">
+            <p className="max-w-md text-texto/70">
               Pães e doces artesanais estilo viennoiserie, feitos toda semana com carinho.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2 lg:justify-start">
               <Link
                 href="/pedido"
-                className="rounded-full bg-dourado px-6 py-3 font-medium text-texto shadow transition hover:bg-dourado/80"
+                className="rounded-full bg-terracota-escuro px-6 py-3 font-medium text-creme shadow transition hover:bg-terracota"
               >
                 Fazer pedido
               </Link>
@@ -41,7 +43,7 @@ export default async function HomePage() {
                   href={wa}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-creme/50 px-6 py-3 font-medium text-creme transition hover:bg-creme/10"
+                  className="rounded-full border border-terracota-escuro/40 px-6 py-3 font-medium text-terracota-escuro transition hover:bg-terracota-escuro/10"
                 >
                   Chamar no WhatsApp
                 </a>
@@ -49,7 +51,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-creme/10">
+          <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-creme-escuro shadow-sm ring-1 ring-dourado/15">
             {/* eslint-disable-next-line @next/next/no-img-element -- imagem estática em public/ */}
             <img
               src="/hero-folhados.jpg"
@@ -61,15 +63,18 @@ export default async function HomePage() {
       </section>
 
       {/* Cardápio */}
-      <section className="bg-creme">
+      <section className="bg-creme-escuro">
         <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20">
-          <h2
-            className={`${anton.className} mb-8 text-center text-3xl uppercase tracking-tight text-terracota-escuro sm:text-4xl`}
-          >
-            Cardápio da semana
-          </h2>
+          <div className="mb-8 flex flex-col items-center gap-2 text-center">
+            <WheatIcon className="h-7 w-7 text-dourado" />
+            <h2
+              className={`${anton.className} text-3xl uppercase tracking-tight text-terracota-escuro sm:text-4xl`}
+            >
+              Cardápio da semana
+            </h2>
+          </div>
           {produtos.length === 0 ? (
-            <p className="rounded-xl border border-dourado/30 bg-white/50 p-6 text-center italic text-texto/60">
+            <p className="rounded-xl border border-dourado/30 bg-white/60 p-6 text-center italic text-texto/60">
               [Nenhum produto disponível no momento — o cardápio é atualizado toda semana. Volte em breve!]
             </p>
           ) : (
@@ -83,9 +88,9 @@ export default async function HomePage() {
       </section>
 
       {/* Sobre */}
-      <section className="bg-terracota-escuro text-creme">
+      <section className="bg-creme">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 px-4 py-16 sm:px-6 sm:py-20 lg:flex-row">
-          <div className="relative aspect-square w-full max-w-sm shrink-0 overflow-hidden rounded-3xl bg-creme/10 lg:w-72">
+          <div className="relative aspect-square w-full max-w-sm shrink-0 overflow-hidden rounded-3xl bg-creme-escuro shadow-sm ring-1 ring-dourado/15 lg:w-72">
             {settings.about_photo_url ? (
               // eslint-disable-next-line @next/next/no-img-element -- URL arbitrária definida em Configurações
               <img
@@ -94,16 +99,17 @@ export default async function HomePage() {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-center text-sm italic text-creme/40">
+              <div className="flex h-full w-full items-center justify-center text-center text-sm italic text-texto/40">
                 [Foto da padaria — em breve]
               </div>
             )}
           </div>
-          <div className="flex flex-col gap-3 text-center lg:text-left">
-            <h2 className={`${anton.className} text-3xl uppercase tracking-tight sm:text-4xl`}>
+          <div className="flex flex-col items-center gap-3 text-center lg:items-start lg:text-left">
+            <WheatIcon className="h-6 w-6 text-dourado" />
+            <h2 className={`${anton.className} text-3xl uppercase tracking-tight text-terracota-escuro sm:text-4xl`}>
               {settings.about_title || "Sobre a Roots Bakery"}
             </h2>
-            <p className="text-creme/80">
+            <p className="text-texto/70">
               {settings.about_text || "[Texto sobre a Roots Bakery — em breve]"}
             </p>
           </div>

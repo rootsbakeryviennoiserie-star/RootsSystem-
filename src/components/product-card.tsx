@@ -1,32 +1,18 @@
 import { formatBRL } from "@/lib/format";
+import { WheatIcon } from "@/components/wheat-icon";
 import type { Produto } from "@/types/database";
 
 export function ProductCard({ produto }: { produto: Produto }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border border-dourado/20 bg-white/60 shadow-sm">
-      <div className="relative aspect-[4/3] w-full bg-creme-escuro">
-        {produto.foto_url ? (
-          // eslint-disable-next-line @next/next/no-img-element -- URLs de foto são arbitrárias (upload do admin ou link colado)
-          <img
-            src={produto.foto_url}
-            alt={produto.nome}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center text-center text-sm italic text-texto/40">
-            [Foto do produto — em breve]
-          </div>
-        )}
+    <div className="flex flex-col gap-2 rounded-2xl border border-dourado/25 bg-white/70 p-5 shadow-sm">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="font-display text-lg font-semibold text-texto">{produto.nome}</h3>
+        <WheatIcon className="mt-0.5 h-4 w-4 shrink-0 text-dourado/70" />
       </div>
-      <div className="flex flex-1 flex-col gap-1 p-4">
-        <h3 className="font-display text-lg font-semibold">{produto.nome}</h3>
-        {produto.descricao && (
-          <p className="text-sm text-texto/70">{produto.descricao}</p>
-        )}
-        <p className="mt-auto pt-2 font-display text-lg font-semibold text-terracota-escuro">
-          {formatBRL(produto.preco)}
-        </p>
-      </div>
+      {produto.descricao && <p className="text-sm text-texto/70">{produto.descricao}</p>}
+      <p className="mt-auto pt-2 font-display text-lg font-semibold text-terracota-escuro">
+        {formatBRL(produto.preco)}
+      </p>
     </div>
   );
 }
