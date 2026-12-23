@@ -50,9 +50,12 @@ export default async function HomePage() {
           </div>
 
           <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-creme/10">
-            <div className="flex h-full w-full items-center justify-center text-center text-sm italic text-creme/40">
-              [Foto em destaque — em breve]
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element -- imagem estática em public/ */}
+            <img
+              src="/hero-folhados.jpg"
+              alt="Seleção de folhados artesanais da Roots Bakery"
+              className="h-full w-full object-cover"
+            />
           </div>
         </div>
       </section>
