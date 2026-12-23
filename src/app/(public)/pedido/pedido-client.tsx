@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useMemo, useState } from "react";
-import { formatBRL, buildTimeSlots, nextPickupDaysISO, whatsappLink } from "@/lib/format";
+import { formatBRL, buildTimeSlots, formatPhoneInput, nextPickupDaysISO, whatsappLink } from "@/lib/format";
 import type { ItemPedido, Produto } from "@/types/database";
 import { criarPedido, type PedidoState } from "./actions";
 
@@ -235,9 +235,10 @@ export function PedidoClient({
             name="cliente_whatsapp"
             type="tel"
             placeholder="(11) 91234-5678"
+            maxLength={15}
             required
             value={whatsapp}
-            onChange={(e) => setWhatsapp(e.target.value)}
+            onChange={(e) => setWhatsapp(formatPhoneInput(e.target.value))}
             className="rounded-lg border border-dourado/30 bg-white/80 px-4 py-2 outline-none focus:border-terracota"
           />
         </div>

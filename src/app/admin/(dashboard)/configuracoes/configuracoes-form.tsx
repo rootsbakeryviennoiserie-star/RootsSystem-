@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { formatPhoneInput } from "@/lib/format";
 import type { Settings } from "@/types/database";
 import { salvarConfiguracoes, type ConfigState } from "./actions";
 
@@ -19,6 +20,7 @@ const DIAS_SEMANA = [
 export function ConfiguracoesForm({ settings }: { settings: Settings }) {
   const [state, formAction, isPending] = useActionState(salvarConfiguracoes, initialState);
   const [pickupDays, setPickupDays] = useState<number[]>(settings.pickup_days ?? []);
+  const [whatsappNumber, setWhatsappNumber] = useState(settings.whatsapp_number ?? "");
 
   function toggleDia(dia: number) {
     setPickupDays((prev) =>
@@ -102,8 +104,10 @@ export function ConfiguracoesForm({ settings }: { settings: Settings }) {
           <label className="text-sm font-medium">WhatsApp do negócio (com DDD)</label>
           <input
             name="whatsapp_number"
-            defaultValue={settings.whatsapp_number}
+            value={whatsappNumber}
+            onChange={(e) => setWhatsappNumber(formatPhoneInput(e.target.value))}
             placeholder="(11) 91234-5678"
+            maxLength={15}
             className="rounded-lg border border-dourado/30 bg-white/80 px-4 py-2 outline-none focus:border-terracota"
           />
         </div>

@@ -1,12 +1,14 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { formatPhoneInput } from "@/lib/format";
 import { cadastrarCliente, type CadastroState } from "./actions";
 
 const initialState: CadastroState = { status: "idle" };
 
 export function CadastroForm({ onSuccess }: { onSuccess?: () => void } = {}) {
   const [state, formAction, isPending] = useActionState(cadastrarCliente, initialState);
+  const [whatsapp, setWhatsapp] = useState("");
 
   useEffect(() => {
     if (state.status === "success") {
@@ -51,7 +53,10 @@ export function CadastroForm({ onSuccess }: { onSuccess?: () => void } = {}) {
           name="whatsapp"
           type="tel"
           placeholder="(11) 91234-5678"
+          maxLength={15}
           required
+          value={whatsapp}
+          onChange={(e) => setWhatsapp(formatPhoneInput(e.target.value))}
           className="rounded-lg border border-dourado/30 bg-white/80 px-4 py-2 outline-none focus:border-terracota"
         />
       </div>

@@ -6,6 +6,22 @@ export function onlyDigits(value: string): string {
   return value.replace(/\D/g, "");
 }
 
+/** Formata progressivamente um número de celular/telefone BR enquanto o usuário digita: (11) 91234-5678. */
+export function formatPhoneInput(raw: string): string {
+  const digits = onlyDigits(raw).slice(0, 11);
+  if (digits.length === 0) return "";
+  if (digits.length <= 2) return `(${digits}`;
+
+  const ddd = digits.slice(0, 2);
+  const rest = digits.slice(2);
+  if (rest.length <= 4) return `(${ddd}) ${rest}`;
+
+  const prefixLen = digits.length > 10 ? 5 : 4;
+  const prefix = rest.slice(0, prefixLen);
+  const sufixo = rest.slice(prefixLen);
+  return `(${ddd}) ${prefix}-${sufixo}`;
+}
+
 export function whatsappLink(rawNumber: string, message?: string): string | null {
   const digits = onlyDigits(rawNumber);
   if (!digits) return null;
