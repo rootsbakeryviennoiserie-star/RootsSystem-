@@ -89,22 +89,22 @@ export default async function HomePage() {
 
       {/* Sobre */}
       <section className="bg-creme">
-        <div className="mx-auto flex max-w-5xl flex-col items-center gap-8 px-4 py-16 sm:px-6 sm:py-20 lg:flex-row">
-          <div className="relative aspect-square w-full max-w-sm shrink-0 overflow-hidden rounded-3xl bg-creme-escuro shadow-sm ring-1 ring-dourado/15 lg:w-72">
-            {settings.about_photo_url ? (
-              // eslint-disable-next-line @next/next/no-img-element -- URL arbitrária definida em Configurações
+        <div
+          className={`mx-auto flex max-w-5xl flex-col items-center gap-8 px-4 py-16 text-center sm:px-6 sm:py-20 ${
+            settings.about_photo_url ? "lg:flex-row lg:text-left" : "max-w-2xl"
+          }`}
+        >
+          {settings.about_photo_url && (
+            <div className="relative aspect-square w-full max-w-sm shrink-0 overflow-hidden rounded-3xl bg-creme-escuro shadow-sm ring-1 ring-dourado/15 lg:w-72">
+              {/* eslint-disable-next-line @next/next/no-img-element -- URL arbitrária definida em Configurações */}
               <img
                 src={settings.about_photo_url}
                 alt={settings.about_title}
                 className="h-full w-full object-cover"
               />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center text-center text-sm italic text-texto/40">
-                [Foto da padaria — em breve]
-              </div>
-            )}
-          </div>
-          <div className="flex flex-col items-center gap-3 text-center lg:items-start lg:text-left">
+            </div>
+          )}
+          <div className={`flex flex-col items-center gap-3 ${settings.about_photo_url ? "lg:items-start" : ""}`}>
             <WheatIcon className="h-6 w-6 text-dourado" />
             <h2 className={`${anton.className} text-3xl uppercase tracking-tight text-terracota-escuro sm:text-4xl`}>
               {settings.about_title || "Sobre a Roots Bakery"}
