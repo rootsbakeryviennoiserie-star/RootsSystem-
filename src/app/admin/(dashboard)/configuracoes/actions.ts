@@ -12,6 +12,7 @@ export async function salvarConfiguracoes(
   const pickupStart = String(formData.get("pickup_start") ?? "");
   const pickupEnd = String(formData.get("pickup_end") ?? "");
   const pickupInterval = Number(formData.get("pickup_interval_minutes"));
+  const pickupDays = formData.getAll("pickup_days").map((d) => Number(d));
   const whatsappNumber = String(formData.get("whatsapp_number") ?? "").trim();
   const endereco = String(formData.get("endereco") ?? "").trim();
   const aboutTitle = String(formData.get("about_title") ?? "").trim();
@@ -29,6 +30,7 @@ export async function salvarConfiguracoes(
     pickup_start: pickupStart,
     pickup_end: pickupEnd,
     pickup_interval_minutes: pickupInterval,
+    pickup_days: pickupDays,
     whatsapp_number: whatsappNumber,
     endereco,
     about_title: aboutTitle,

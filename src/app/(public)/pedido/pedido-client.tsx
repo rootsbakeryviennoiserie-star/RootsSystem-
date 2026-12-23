@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useMemo, useState } from "react";
-import { formatBRL, buildTimeSlots, nextDaysISO, whatsappLink } from "@/lib/format";
+import { formatBRL, buildTimeSlots, nextPickupDaysISO, whatsappLink } from "@/lib/format";
 import type { ItemPedido, Produto } from "@/types/database";
 import { criarPedido, type PedidoState } from "./actions";
 
@@ -12,22 +12,30 @@ export function PedidoClient({
   pickupStart,
   pickupEnd,
   pickupIntervalMinutes,
+  pickupDays,
   whatsappNumber,
+  endereco,
 }: {
   produtos: Produto[];
   pickupStart: string;
   pickupEnd: string;
   pickupIntervalMinutes: number;
+  pickupDays: number[];
   whatsappNumber: string;
+  endereco: string;
 }) {
+  const dias = useMemo(() => nextPickupDaysISO(pickupDays), [pickupDays]);
+
   const [quantidades, setQuantidades] = useState<Record<string, number>>({});
-  const [data, setData] = useState(() => nextDaysISO(7)[0]?.iso ?? "");
+  const [data, setData] = useState(() => dias[0]?.iso ?? "");
   const [horario, setHorario] = useState("");
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [state, formAction, isPending] = useActionState(criarPedido, initialState);
 
-  const dias = useMemo(() => nextDaysISO(7), []);
+  const mapsUrl = endereco
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(endereco)}`
+    : null;
   const horarios = useMemo(
     () => buildTimeSlots(pickupStart, pickupEnd, pickupIntervalMinutes),
     [pickupStart, pickupEnd, pickupIntervalMinutes],
@@ -133,44 +141,68 @@ export function PedidoClient({
 
       <section className="flex flex-col gap-4">
         <h2 className="font-display text-xl font-semibold">Retirada</h2>
-        <div className="flex flex-col gap-4 sm:flex-row">
-          <div className="flex flex-1 flex-col gap-1">
-            <label htmlFor="data" className="text-sm font-medium">
-              Data
-            </label>
-            <select
-              id="data"
-              value={data}
-              onChange={(e) => setData(e.target.value)}
-              className="rounded-lg border border-dourado/30 bg-white/80 px-4 py-2 outline-none focus:border-terracota"
-            >
-              {dias.map((d) => (
-                <option key={d.iso} value={d.iso}>
-                  {d.label}
-                </option>
-              ))}
-            </select>
+
+        {endereco && (
+          <div className="flex flex-col gap-1 rounded-xl border border-dourado/30 bg-white/70 p-4">
+            <p className="text-sm font-medium text-texto/60">Local de retirada</p>
+            <p className="font-display text-lg font-semibold text-terracota-escuro">{endereco}</p>
+            {mapsUrl && (
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-block w-fit text-sm font-medium text-terracota underline underline-offset-2 hover:text-terracota-escuro"
+              >
+                Ver no mapa
+              </a>
+            )}
           </div>
-          <div className="flex flex-1 flex-col gap-1">
-            <label htmlFor="horario" className="text-sm font-medium">
-              Horário
-            </label>
-            <select
-              id="horario"
-              value={horario}
-              onChange={(e) => setHorario(e.target.value)}
-              required
-              className="rounded-lg border border-dourado/30 bg-white/80 px-4 py-2 outline-none focus:border-terracota"
-            >
-              <option value="">Selecione...</option>
-              {horarios.map((h) => (
-                <option key={h} value={h}>
-                  {h}
-                </option>
-              ))}
-            </select>
+        )}
+
+        {dias.length === 0 ? (
+          <p className="rounded-xl border border-dourado/30 bg-white/50 p-4 text-center italic text-texto/60">
+            [Nenhum dia de retirada configurado — fale com a padaria pelo WhatsApp]
+          </p>
+        ) : (
+          <div className="flex flex-col gap-4 sm:flex-row">
+            <div className="flex flex-1 flex-col gap-1">
+              <label htmlFor="data" className="text-sm font-medium">
+                Data
+              </label>
+              <select
+                id="data"
+                value={data}
+                onChange={(e) => setData(e.target.value)}
+                className="rounded-lg border border-dourado/30 bg-white/80 px-4 py-2 outline-none focus:border-terracota"
+              >
+                {dias.map((d) => (
+                  <option key={d.iso} value={d.iso}>
+                    {d.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="flex flex-1 flex-col gap-1">
+              <label htmlFor="horario" className="text-sm font-medium">
+                Horário
+              </label>
+              <select
+                id="horario"
+                value={horario}
+                onChange={(e) => setHorario(e.target.value)}
+                required
+                className="rounded-lg border border-dourado/30 bg-white/80 px-4 py-2 outline-none focus:border-terracota"
+              >
+                <option value="">Selecione...</option>
+                {horarios.map((h) => (
+                  <option key={h} value={h}>
+                    {h}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
-        </div>
+        )}
         {/* -03:00 fixo: horário de Brasília, sem horário de verão desde 2019 */}
         <input
           type="hidden"

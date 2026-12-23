@@ -7,7 +7,7 @@ export default async function PublicLayout({ children }: { children: React.React
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader whatsappNumber={settings.whatsapp_number} />
       <main className="flex-1">{children}</main>
       <SiteFooter settings={settings} />
     </>

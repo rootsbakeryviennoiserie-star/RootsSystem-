@@ -159,6 +159,7 @@ export type Database = {
           endereco: string;
           id: number;
           instagram_handle: string;
+          pickup_days: number[];
           pickup_end: string;
           pickup_interval_minutes: number;
           pickup_start: string;
@@ -172,6 +173,7 @@ export type Database = {
           endereco?: string;
           id?: number;
           instagram_handle?: string;
+          pickup_days?: number[];
           pickup_end?: string;
           pickup_interval_minutes?: number;
           pickup_start?: string;
@@ -185,6 +187,7 @@ export type Database = {
           endereco?: string;
           id?: number;
           instagram_handle?: string;
+          pickup_days?: number[];
           pickup_end?: string;
           pickup_interval_minutes?: number;
           pickup_start?: string;

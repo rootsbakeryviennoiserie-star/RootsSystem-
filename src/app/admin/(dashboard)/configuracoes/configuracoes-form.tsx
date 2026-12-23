@@ -1,16 +1,63 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import type { Settings } from "@/types/database";
 import { salvarConfiguracoes, type ConfigState } from "./actions";
 
 const initialState: ConfigState = { status: "idle" };
 
+const DIAS_SEMANA = [
+  { value: 0, label: "Dom" },
+  { value: 1, label: "Seg" },
+  { value: 2, label: "Ter" },
+  { value: 3, label: "Qua" },
+  { value: 4, label: "Qui" },
+  { value: 5, label: "Sex" },
+  { value: 6, label: "Sáb" },
+];
+
 export function ConfiguracoesForm({ settings }: { settings: Settings }) {
   const [state, formAction, isPending] = useActionState(salvarConfiguracoes, initialState);
+  const [pickupDays, setPickupDays] = useState<number[]>(settings.pickup_days ?? []);
+
+  function toggleDia(dia: number) {
+    setPickupDays((prev) =>
+      prev.includes(dia) ? prev.filter((d) => d !== dia) : [...prev, dia].sort(),
+    );
+  }
 
   return (
     <form action={formAction} className="flex max-w-xl flex-col gap-8">
+      <section className="flex flex-col gap-4">
+        <h2 className="font-display text-lg font-semibold">Dias de retirada</h2>
+        <p className="text-sm text-texto/60">
+          Marque os dias da semana em que a padaria aceita retirada de pedidos.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {DIAS_SEMANA.map((dia) => {
+            const ativo = pickupDays.includes(dia.value);
+            return (
+              <button
+                key={dia.value}
+                type="button"
+                onClick={() => toggleDia(dia.value)}
+                aria-pressed={ativo}
+                className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
+                  ativo
+                    ? "border-terracota-escuro bg-terracota-escuro text-creme"
+                    : "border-dourado/30 bg-white/80 text-texto/70 hover:bg-creme-escuro"
+                }`}
+              >
+                {dia.label}
+              </button>
+            );
+          })}
+        </div>
+        {pickupDays.map((dia) => (
+          <input key={dia} type="hidden" name="pickup_days" value={dia} />
+        ))}
+      </section>
+
       <section className="flex flex-col gap-4">
         <h2 className="font-display text-lg font-semibold">Horário de retirada</h2>
         <div className="flex flex-col gap-4 sm:flex-row">

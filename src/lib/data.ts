@@ -6,6 +6,7 @@ const DEFAULT_SETTINGS: Settings = {
   pickup_start: "09:00:00",
   pickup_end: "18:00:00",
   pickup_interval_minutes: 30,
+  pickup_days: [0, 1, 2, 3, 4, 5, 6],
   whatsapp_number: "",
   endereco: "",
   about_title: "Sobre a Roots Bakery",

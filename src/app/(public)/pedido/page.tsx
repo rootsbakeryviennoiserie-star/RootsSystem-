@@ -14,7 +14,9 @@ export default async function PedidoPage() {
         pickupStart={settings.pickup_start}
         pickupEnd={settings.pickup_end}
         pickupIntervalMinutes={settings.pickup_interval_minutes}
+        pickupDays={settings.pickup_days}
         whatsappNumber={settings.whatsapp_number}
+        endereco={settings.endereco}
       />
     </div>
   );

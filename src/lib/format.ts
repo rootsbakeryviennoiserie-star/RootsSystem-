@@ -61,3 +61,22 @@ export function nextDaysISO(count: number): { iso: string; label: string }[] {
   }
   return days;
 }
+
+/** Próximas datas de retirada, restritas aos dias da semana que o admin habilitou (0=dom..6=sáb). */
+export function nextPickupDaysISO(
+  allowedWeekdays: number[],
+  maxResults = 6,
+  lookaheadDays = 60,
+): { iso: string; label: string }[] {
+  const diasSemana = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+  const days: { iso: string; label: string }[] = [];
+  for (let i = 0; i < lookaheadDays && days.length < maxResults; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() + i);
+    if (allowedWeekdays.length > 0 && !allowedWeekdays.includes(d.getDay())) continue;
+    const iso = d.toISOString().slice(0, 10);
+    const label = `${formatDateBR(iso)} (${diasSemana[d.getDay()]})`;
+    days.push({ iso, label });
+  }
+  return days;
+}
