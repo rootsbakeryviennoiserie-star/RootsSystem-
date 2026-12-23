@@ -69,11 +69,11 @@ export default async function HomePage() {
             </h2>
           </div>
           {produtos.length === 0 ? (
-            <p className="rounded-xl border border-dourado/30 bg-white/60 p-6 text-center italic text-texto/60">
+            <p className="mx-auto max-w-xl text-center italic text-texto/60">
               [Nenhum produto disponível no momento — o cardápio é atualizado toda semana. Volte em breve!]
             </p>
           ) : (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mx-auto max-w-2xl divide-y divide-dourado/20">
               {produtos.map((produto) => (
                 <ProductCard key={produto.id} produto={produto} />
               ))}
