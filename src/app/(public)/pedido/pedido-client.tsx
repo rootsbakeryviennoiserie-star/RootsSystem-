@@ -62,11 +62,14 @@ export function PedidoClient({
 
   if (state.status === "success") {
     const horarioLabel = `${dias.find((d) => d.iso === data)?.label ?? data} às ${horario}`;
-    const linhas = itens.map((i) => `- ${i.quantidade}x ${i.nome} (${formatBRL(i.quantidade * i.preco_unitario)})`);
+    const linhas = itens.map((i) => `• ${i.quantidade}x ${i.nome} (${formatBRL(i.quantidade * i.preco_unitario)})`);
     const mensagem = [
-      `Olá! Quero confirmar meu pedido na Roots Bakery:`,
+      `Roots Bakery:`,
+      ``,
       ...linhas,
+      ``,
       `Total: ${formatBRL(total)}`,
+      ``,
       `Retirada: ${horarioLabel}`,
       `Nome: ${nome}`,
     ].join("\n");
