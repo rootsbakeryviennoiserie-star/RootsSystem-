@@ -11,8 +11,16 @@ export function SiteHeader({ settings }: { settings: Settings }) {
   return (
     <header className="sticky top-0 z-20 border-b border-dourado/20 bg-creme/95 backdrop-blur">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
-        <Link href="/" className="font-display text-xl font-semibold text-terracota-escuro sm:text-2xl">
-          Roots Bakery
+        <Link href="/" className="flex items-center gap-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element -- logo estatica do repo */}
+          <img
+            src="/roots-logo.jpg"
+            alt="Roots Bakery"
+            className="h-9 w-9 rounded-full object-cover sm:h-10 sm:w-10"
+          />
+          <span className="font-display text-xl font-semibold text-terracota-escuro sm:text-2xl">
+            Roots Bakery
+          </span>
         </Link>
         <nav className="flex items-center gap-3 text-sm sm:gap-5 sm:text-base">
           <Link href="/pedido" className="hidden font-medium hover:text-terracota sm:inline">
