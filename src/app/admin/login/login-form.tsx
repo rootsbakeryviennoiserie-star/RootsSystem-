@@ -1,34 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export function LoginForm() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [password, setPassword] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("sending");
     const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
-      },
-    });
-    setStatus(error ? "error" : "sent");
-  }
-
-  if (status === "sent") {
-    return (
-      <div className="rounded-2xl border border-dourado/30 bg-white/70 p-8 text-center">
-        <p className="font-medium">Link de acesso enviado!</p>
-        <p className="mt-2 text-sm text-texto/70">
-          Confira seu e-mail ({email}) e clique no link para entrar.
-        </p>
-      </div>
-    );
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      setStatus("error");
+      return;
+    }
+    router.replace("/admin");
+    router.refresh();
   }
 
   return (
@@ -47,8 +39,22 @@ export function LoginForm() {
         />
       </div>
 
+      <div className="flex flex-col gap-1">
+        <label htmlFor="password" className="text-sm font-medium">
+          Senha
+        </label>
+        <input
+          id="password"
+          type="password"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="rounded-lg border border-dourado/30 bg-white/80 px-4 py-2 outline-none focus:border-terracota"
+        />
+      </div>
+
       {status === "error" && (
-        <p className="text-sm text-red-700">Não foi possível enviar o link. Tente novamente.</p>
+        <p className="text-sm text-red-700">E-mail ou senha incorretos.</p>
       )}
 
       <button
@@ -56,7 +62,7 @@ export function LoginForm() {
         disabled={status === "sending"}
         className="rounded-full bg-terracota px-6 py-3 font-medium text-creme transition hover:bg-terracota-escuro disabled:opacity-60"
       >
-        {status === "sending" ? "Enviando..." : "Entrar"}
+        {status === "sending" ? "Entrando..." : "Entrar"}
       </button>
     </form>
   );
